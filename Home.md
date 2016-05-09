@@ -93,9 +93,9 @@ Maximum Parameter allowed: 1
 * There is only one parameter which is optional. Sending a value of 'UPPER' or 'upper' would return the UUIDs in Uppercase.
 
 **_Syntax_**: 
-'getUUID()'
+`getUUID()`
 
-'getUUID(Upper)'
+`getUUID(Upper)`
 
 ##UIDFromDate
 
@@ -110,7 +110,7 @@ Maximum Parameter allowed: 2
 
 **_Syntax_**: 
 
-'UIDFromDate(No of UIDs expected,dateFromat)'
+`UIDFromDate(No of UIDs expected,dateFromat)`
 
 * First parameter specifies number of Unique IDs to be returned. If only one ID to be returned just pass 0 for the first parameter.
 * Second parameter is optional and specifies the date format to be used to create the unique IDs.
@@ -126,4 +126,4 @@ Note: If second parameter is not passed in the function call, default date forma
 
 **Example**
 
-'UUIDFromDate(0,yyMMddHHmmssSS)'
+`UUIDFromDate(0,yyMMddHHmmssSS)`
