@@ -127,3 +127,114 @@ Note: If second parameter is not passed in the function call, default date forma
 **Example**
 
 `UUIDFromDate(0,yyMMddHHmmssSS)`
+
+## ListTag Functions
+
+Often while automating Web services tests we would end up handling List tags that stores multiple values or items. RIT does not provides direct and straight forward methods to work with List in scripting. ListTag functions address this issue and provide functions to manipulate ListTags in scripting. There are 4 Custom Function included to work with List Tags
+1. ListLookup
+2. GetListItem
+3. TagType
+4. TagSize
+
+
+listLookup(ListTag,item_to_lookup)
+tagSize(TagName)
+tagType(TagName)
+getListItem(ListTag,index)
+
+
+### ListLookup
+
+_**Purpose:**_ To check if a list tag has a specific item. If an matching item is found, position of first match in the list tag is returned as an integer. If no match is found a value of -1 is received in the reply.
+
+Minimum Parameter Required: 2
+Maximum Parameter allowed: 2
+
+**_Syntax_**
+
+`listLookup(ListTag,item_to_lookup)`
+
+* First parameter specifies the list tag on which lookup should be performed
+* Second parameter specifies the value or item to be searched within the list tag.
+
+
+**For example - **
+
+Assume a list is setup to have the values as below - 
+
+`tags["ListTag"]=['1','a','2','b','c']`
+
+`listLookup(%%ListTag%%,b)`
+
+The above function would return the index position of 'b' in ListTag as 3. Searching for a not existent value, say x. would return -1.
+
+
+### GetListItem
+
+_**Purpose:**_ To retrieve a value from specific index position in the ListTag
+
+Minimum Parameter Required: 2
+Maximum Parameter allowed: 2
+
+**_Syntax_**
+
+`getListItem(ListTag,index)`
+
+* First parameter specifies the list tag from which a value is looked up and returned.
+* Second parameter specifies the index position from where the value should be returned.
+
+**For example - **
+
+Assume a list is setup to have the values as below - 
+
+`tags["ListTag"]=['1','a','2','b','c']`
+
+`getListItem(%%ListTag%%,1)`
+
+The above function call would return value from index position 1 in ListTag as 'a'. 
+
+### TagType
+
+_**Purpose:**_ During execution a Tag might happen to store either a single item or multiple items. It is decided during runtime. What happens if we try to access an item from index 1 of the Tag that actually has only 1 item for the specific test or iteration. It would cause runtime error. In order to avoid such situation it is best to check type of the Tag before we try to access it using index.
+
+Minimum Parameter Required: 1
+Maximum Parameter allowed: 1
+
+**_Syntax_**
+
+`tagType(ListTag)`
+
+* The only parameter specifies the list tag for which a type is to be determined.
+
+**For example - **
+
+Assume a list is setup to have the values as below - 
+
+`tags["ListTag"]=['1','a','2','b','c']`
+
+`listType(%%ListTag%%)`
+
+The above function call would return value of 2 for List Tags and if it has only one item listType would return a value of 1.
+
+TagSize
+
+_**Purpose:**_ Sometimes we would need to iterate specific test steps for each value or item in a list tag. In such cases we would need to calculate the size of the list tag. Using size() function in ECMAScript we could calculate size, but how to do it in legacy Function. TagSize function allows us to calculate and return the size of the ListTag in Legacy Function mode also.
+
+Minimum Parameter Required: 1
+Maximum Parameter allowed: 1
+
+**_Syntax_**
+
+`tagSize(ListTag)`
+
+* The only parameter specifies the list tag for which size is to be determined.
+
+**For example - **
+
+Assume a list is setup to have the values as below - 
+
+`tags["ListTag"]=['1','a','2','b','c']`
+
+`listSize(%%ListTag%%)`
+
+The above function call would return value of 5 for List Tags and if it has only one item listType would return a value of 1.
