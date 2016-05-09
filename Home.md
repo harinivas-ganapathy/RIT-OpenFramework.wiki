@@ -32,7 +32,7 @@ For example -
 `writeToExcel("%%PROJECT/ROOT_DIRECTORY%%/TestCases/ConvertTemp_TestCases_V1.00.xlsx",Valid,regex(add(%%TEST/ITERATION/NUMBER%%,1),"\\d+",1),L,PASSED)`
 
 
-### ReamFromExcel
+### ReadFromExcel
 
 **Purpose:** To read content of a cell identified from the row number and column name provided as input.
 
@@ -54,12 +54,46 @@ Minimum Parameter Required: 4
 Maximum Parameter allowed: 4
 
 **_Syntax_**: 
-`readFromExcel(FilePath,SheetName,RowNum,ColName)`
+`lookupExcelCol(filepath,sheetname,colname,valueToCheck)`
 
 * First parameter specifies the filename with path and file extension. 
 * Second parameter specifies the Sheetname in the excel workbook.
-* The cell to write is identified by the 3rd parameter (Row number) & 4rd parameter (Column Name).
+* Third parameter specifies the column name to be searched.
+Fourth parameter specifies the value to search in the column name.
 
 _**Example**_:
 
-`readFromExcel(%%PROJECT/ROOT_DIRECTORY%%/TestCases/ConvertTemp_TestCases_V1.00.xlsx,Valid,regex(add(%%TEST/ITERATION/NUMBER%%,1),"\\d+",1),L)`
+`lookupExcelCol(%%PROJECT/ROOT_DIRECTORY%%/TestCases/ConvertTemp_TestCases_V1.00.xlsx,Valid,L,FAILED)`
+
+##TextFromFile
+
+There is a built in function included with Full RIT version to read contents from text files. However this function is missing from Starter Edition. This restricts the ability to build and use JavaScript library in Starter Edition. So I created an alternate version to support the same functionality.
+
+**Purpose**: To read contents of a text file. File is mentioned as the parameter to the function call with full path, name and extension.
+
+Minimum Parameter Required: 1
+Maximum Parameter allowed: 1
+
+**_Syntax_**: 
+`hgtextFromFile(FilePath)`
+
+**Example**
+
+hgtextFromFile("%%PROJECT/ROOT_DIRECTORY%%/Notes/Sample.txt")
+
+##GetUUID
+
+On most situations and testing needs we would need to create and use Unique IDs. Like trace IDs in stubs or message IDs for JMS / MQ messages.
+
+**Purpose**: To generate UUIDs.
+
+Minimum Parameter Required: 0
+Maximum Parameter allowed: 0
+
+**_Syntax_**: 
+'getUUID()'
+
+**_Example_**:
+The function call 
+'getUUID()'
+
