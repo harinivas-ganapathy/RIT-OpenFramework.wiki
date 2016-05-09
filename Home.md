@@ -59,7 +59,7 @@ Maximum Parameter allowed: 4
 * First parameter specifies the filename with path and file extension. 
 * Second parameter specifies the Sheetname in the excel workbook.
 * Third parameter specifies the column name to be searched.
-Fourth parameter specifies the value to search in the column name.
+* Fourth parameter specifies the value to search in the column name.
 
 _**Example**_:
 
@@ -88,12 +88,42 @@ On most situations and testing needs we would need to create and use Unique IDs.
 **Purpose**: To generate UUIDs.
 
 Minimum Parameter Required: 0
-Maximum Parameter allowed: 0
+Maximum Parameter allowed: 1
+
+* There is only one parameter which is optional. Sending a value of 'UPPER' or 'upper' would return the UUIDs in Uppercase.
 
 **_Syntax_**: 
 'getUUID()'
 
-**_Example_**:
-The function call 
-'getUUID()'
+'getUUID(Upper)'
 
+##UIDFromDate
+
+Sometimes we would need timestamp to used as unique IDs. In such case using UIDFromDate() function returns timestamp as String in the format "yyyyddMMHHmmssSS". This would return a String like - 2016050821031804 in 16 char length. This can be customized by adding a second parameter of value "yyddMMHHmmssSS". This would return 14 char unique identifier based on current timestamp like - 16050821031804.
+
+Also we can specify the number of unique IDs we would need using the first parameter.
+
+**Purpose**: To generate 14 or 16 Char Unique IDs based on Current time.
+
+Minimum Parameter Required: 1
+Maximum Parameter allowed: 2
+
+**_Syntax_**: 
+
+'UIDFromDate(No of UIDs expected,dateFromat)'
+
+* First parameter specifies number of Unique IDs to be returned. If only one ID to be returned just pass 0 for the first parameter.
+* Second parameter is optional and specifies the date format to be used to create the unique IDs.
+Acceptable formats are - 
+yyyyMMddHHmmssSS
+MMddyyyyHHmmssSS
+ddMMyyyyHHmmssSS
+yyMMddHHmmssSS
+MMddyyHHmmssSS
+ddMMyyHHmmssSS
+
+Note: If second parameter is not passed in the function call, default date format would be yyyyMMddHHmmssSS.
+
+**Example**
+
+'UUIDFromDate(0,yyMMddHHmmssSS)'
